@@ -36,6 +36,7 @@ jobs:
           frontier max-sharpe AAPL MSFT NVDA GOOGL AMZN META JPM XOM KO PG --json site/data/picks.json
           frontier frontier  AAPL MSFT NVDA GOOGL AMZN META JPM XOM KO PG --points 12 --json site/data/frontier.json
           python scripts/build_site.py
+          python scripts/render_panels.py
       - name: Fail if a required file is missing
         run: |
           for f in index.html robots.txt sitemap.xml llms.txt logo.svg; do

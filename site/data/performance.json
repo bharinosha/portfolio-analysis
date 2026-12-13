@@ -1,0 +1,29 @@
+{
+  "as_of": "2026-12-13",
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "KO",
+    "JPM",
+    "XOM"
+  ],
+  "weights": {
+    "AAPL": 0.3,
+    "MSFT": 0.3,
+    "KO": 0.2,
+    "JPM": 0.1,
+    "XOM": 0.1
+  },
+  "days": 757,
+  "years": 3.0,
+  "total_return": 0.679918,
+  "cagr": 0.188494,
+  "volatility": 0.151799,
+  "sharpe": 1.0817,
+  "sortino": 1.5678,
+  "max_drawdown": -0.168989,
+  "calmar": 1.1154,
+  "hit_rate": 0.5522,
+  "best_day": 0.093907,
+  "worst_day": -0.056098
+}

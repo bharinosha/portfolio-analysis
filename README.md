@@ -40,24 +40,7 @@ pip install portfolio-analysis
 frontier performance AAPL MSFT KO --weights AAPL:0.5,MSFT:0.3,KO:0.2
 ```
 
-```
-    Portfolio performance
-+---------------------------+
-| Metric          |   Value |
-|-----------------+---------|
-| Horizon (years) |     3.0 |
-| Total return    |  67.99% |
-| CAGR            |  18.85% |
-| Volatility      |  15.18% |
-| Sharpe          |  1.0817 |
-| Sortino         |  1.5678 |
-| Max drawdown    | -16.90% |
-| Calmar          |  1.1154 |
-| Hit rate        |  55.22% |
-| Best day        |   9.39% |
-| Worst day       |  -5.61% |
-+---------------------------+
-```
+<p align="center"><img src="docs/assets/panel-performance.svg" alt="Portfolio performance panel" width="860"></p>
 
 Real output, 2026-12-13, three years of adjusted closes.
 
@@ -76,6 +59,13 @@ Real output, 2026-12-13, three years of adjusted closes.
 
 Every command prints a table and `--json` writes the same numbers for a site, a
 notebook or a cron job.
+
+## Today's portfolio
+
+Solved on live adjusted closes across ten US tickers, maximising the Sharpe ratio with
+Ledoit-Wolf covariance shrinkage.
+
+<p align="center"><img src="docs/assets/panel-weights.svg" alt="Max Sharpe portfolio panel" width="860"></p>
 
 ## Performance
 
@@ -96,16 +86,7 @@ frontier rebalance AAPL MSFT KO JPM XOM \
   --target  AAPL:0.25,MSFT:0.25,KO:0.20,JPM:0.20,XOM:0.10
 ```
 
-```
-| Ticker |   Now | Target | Action |   Shares |       Value |
-|--------|-------|--------|--------|----------|-------------|
-| JPM    |  0.0% |  20.0% |    buy |  +66.028 |  $20,000.00 |
-| AAPL   | 40.0% |  25.0% |   sell |  -44.294 | $-15,000.00 |
-| KO     | 30.0% |  20.0% |   sell | -106.180 | $-10,000.00 |
-| XOM    |  0.0% |  10.0% |    buy |  +65.557 |  $10,000.00 |
-| MSFT   | 30.0% |  25.0% |   sell |  -11.366 |  $-5,000.00 |
-  turnover 60.00% of the portfolio
-```
+<p align="center"><img src="docs/assets/panel-rebalance.svg" alt="Rebalance trade list panel" width="860"></p>
 
 Shares and dollars, not just weights — a plan you can place. Turnover is printed
 so the cost is visible before you trade.
@@ -116,17 +97,7 @@ so the cost is visible before you trade.
 frontier frontier AAPL MSFT NVDA JPM XOM KO --points 8
 ```
 
-```
-| Volatility | Return | Sharpe |
-|------------|--------|--------|
-|     11.58% | 20.46% |   1.59 |
-|     13.16% | 25.73% |   1.80 |
-|     20.08% | 31.01% |   1.44 |
-|     29.73% | 36.28% |   1.15 |
-|     40.32% | 41.56% |   0.98 |
-|     51.77% | 46.83% |   0.87 |
-  max Sharpe 1.80 at 25.73% return / 13.16% volatility
-```
+<p align="center"><img src="docs/assets/panel-frontier.svg" alt="Efficient frontier panel" width="860"></p>
 
 Points that cost more risk for less return than another point are dropped before
 printing, so the table is the frontier and not the solver's raw output.
