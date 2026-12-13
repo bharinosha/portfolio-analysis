@@ -141,7 +141,7 @@ def max_sharpe(tickers, json_out) -> None:
     mean_returns, cov = _stats(prices)
     ef = EfficientFrontier(mean_returns, cov, risk_free_rate=0.02)
     ef.maximum_sharpe_ratio()
-    w = ef.weights
+    w = pd.Series(ef.weights, index=mean_returns.index)
     console.print(_weights_table(w, "Maximum Sharpe ratio portfolio"))
     ret, vol, sharpe = ef.properties(verbose=False)
     console.print(f"  return [bold]{ret:.2%}[/] · volatility [bold]{vol:.2%}[/] · Sharpe [bold]{sharpe:.2f}[/]")
@@ -162,7 +162,7 @@ def min_vol(tickers, json_out) -> None:
     mean_returns, cov = _stats(prices)
     ef = EfficientFrontier(mean_returns, cov, risk_free_rate=0.02)
     ef.minimum_volatility()
-    w = ef.weights
+    w = pd.Series(ef.weights, index=mean_returns.index)
     console.print(_weights_table(w, "Minimum volatility portfolio"))
     ret, vol, sharpe = ef.properties(verbose=False)
     console.print(f"  return [bold]{ret:.2%}[/] · volatility [bold]{vol:.2%}[/] · Sharpe [bold]{sharpe:.2f}[/]")
@@ -184,7 +184,7 @@ def target_return(target, tickers, json_out) -> None:
     mean_returns, cov = _stats(prices)
     ef = EfficientFrontier(mean_returns, cov, risk_free_rate=0.02)
     ef.efficient_return(target_return=target)
-    w = ef.weights
+    w = pd.Series(ef.weights, index=mean_returns.index)
     console.print(_weights_table(w, f"Lowest risk at {target:.0%} target return"))
     ret, vol, sharpe = ef.properties(verbose=False)
     console.print(f"  return [bold]{ret:.2%}[/] · volatility [bold]{vol:.2%}[/] · Sharpe [bold]{sharpe:.2f}[/]")
@@ -206,7 +206,7 @@ def target_vol(target, tickers, json_out) -> None:
     mean_returns, cov = _stats(prices)
     ef = EfficientFrontier(mean_returns, cov, risk_free_rate=0.02)
     ef.efficient_volatility(target_volatility=target)
-    w = ef.weights
+    w = pd.Series(ef.weights, index=mean_returns.index)
     console.print(_weights_table(w, f"Highest return at {target:.0%} volatility"))
     ret, vol, sharpe = ef.properties(verbose=False)
     console.print(f"  return [bold]{ret:.2%}[/] · volatility [bold]{vol:.2%}[/] · Sharpe [bold]{sharpe:.2f}[/]")
@@ -276,7 +276,7 @@ def performance(tickers, weights, risk_free, json_out) -> None:
         mean_returns, cov = _stats(prices)
         ef = EfficientFrontier(mean_returns, cov, risk_free_rate=risk_free)
         ef.maximum_sharpe_ratio()
-        w = {k: float(v) for k, v in ef.weights.items() if v > 0}
+        w = {str(k): float(v) for k, v in zip(mean_returns.index, ef.weights) if v > 0}
 
     rets = perf.daily_returns(prices, w)
     m = perf.metrics(rets, risk_free=risk_free)
@@ -337,7 +337,7 @@ def rebalance(tickers, value, weights, target, min_trade, json_out) -> None:
         mean_returns, cov = _stats(prices)
         ef = EfficientFrontier(mean_returns, cov, risk_free_rate=0.02)
         ef.maximum_sharpe_ratio()
-        tgt = {k: float(v) for k, v in ef.weights.items() if v > 0}
+        tgt = {str(k): float(v) for k, v in zip(mean_returns.index, ef.weights) if v > 0}
 
     rows = perf.rebalance_orders(current, tgt, value, last, min_trade=min_trade)
     table = Table(title=f"Rebalance to target · ${value:,.0f}")
