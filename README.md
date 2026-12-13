@@ -1,14 +1,43 @@
-# Portfolio Analysis
+<p align="center">
+  <a href="https://bharinosha.github.io/portfolio-analysis/">
+    <img src="docs/assets/banner.svg" alt="Portfolio Analysis" width="840">
+  </a>
+</p>
 
-**Portfolio analysis for US stocks, in Python and from the command line.**
-Portfolio performance (CAGR, Sharpe, Sortino, max drawdown, Calmar), efficient
-frontier, maximum Sharpe and minimum volatility portfolios, Monte Carlo
-simulation, risk parity and portfolio rebalancing — on live Yahoo Finance
-prices, with no account and no API key.
+<p align="center">
+  <a href="https://github.com/bharinosha/portfolio-analysis/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bharinosha/portfolio-analysis/ci.yml?branch=main&label=tests&logo=github" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-3776ab?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/license-MIT-3da639" alt="License">
+  <img src="https://img.shields.io/badge/lint-ruff-261230" alt="Ruff">
+  <img src="https://img.shields.io/badge/platform-linux%20%7C%20macOS%20%7C%20windows-lightgrey" alt="Platform">
+  <img src="https://img.shields.io/github/stars/bharinosha/portfolio-analysis?style=flat&logo=github" alt="Stars">
+</p>
+
+<h1 align="center">Portfolio Analysis</h1>
+
+<p align="center"><em>Portfolio analysis for US stocks — performance metrics, the efficient frontier, and rebalancing orders, from a CLI or a Python import.</em></p>
+
+<p align="center">
+  <a href="https://bharinosha.github.io/portfolio-analysis/">Website</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#performance">Performance</a> ·
+  <a href="#rebalancing">Rebalancing</a> ·
+  <a href="#python-api">Python API</a> ·
+  <a href="NOTICE">Attribution</a>
+</p>
+
+---
+
+## What it does
+
+Eleven performance metrics on a portfolio you already hold, an efficient frontier
+solved over any US universe, and rebalancing orders in shares and dollars. Prices
+come from Yahoo Finance, so there is no account, no API key and no vendor.
 
 ```bash
 pip install portfolio-analysis
-frontier performance AAPL MSFT KO JPM XOM --weights AAPL:0.3,MSFT:0.3,KO:0.2,JPM:0.1,XOM:0.1
+frontier performance AAPL MSFT KO --weights AAPL:0.5,MSFT:0.3,KO:0.2
 ```
 
 ```
@@ -36,30 +65,29 @@ Real output, 2026-12-13, three years of adjusted closes.
 
 | Command | What it gives you |
 |---|---|
-| `frontier performance` | Portfolio performance: CAGR, volatility, Sharpe, Sortino, max drawdown, Calmar, hit rate |
-| `frontier rebalance` | Portfolio rebalancing: the trades that get you back to target weights |
-| `frontier frontier` | Efficient frontier: expected return against volatility |
+| `frontier performance` | CAGR, volatility, Sharpe, Sortino, max drawdown, Calmar, hit rate, best and worst day |
+| `frontier rebalance` | Share and dollar orders that move current weights to target, plus turnover |
+| `frontier frontier` | Efficient frontier, dominating points only |
 | `frontier max-sharpe` | Maximum Sharpe portfolio |
 | `frontier min-vol` | Minimum volatility portfolio |
 | `frontier target-return` | Lowest risk at a target return |
 | `frontier target-vol` | Highest return at a target volatility |
 | `frontier monte-carlo` | Random portfolios, to show where the optimum actually sits |
 
-Every command prints a readable table and `--json` writes the same numbers for a
-site, a notebook or a cron job.
+Every command prints a table and `--json` writes the same numbers for a site, a
+notebook or a cron job.
 
-## Portfolio performance
+## Performance
 
 ```bash
 frontier performance AAPL MSFT KO --weights AAPL:0.5,MSFT:0.3,KO:0.2
-frontier performance AAPL MSFT KO            # no weights: uses the max Sharpe portfolio
+frontier performance AAPL MSFT KO          # no weights: measures the max Sharpe portfolio
 ```
 
-Eleven metrics, all from the same return series, so they agree with each other:
-total return, CAGR, annualised volatility, Sharpe, Sortino, maximum drawdown,
-Calmar, hit rate, best day, worst day and the horizon in years.
+All eleven metrics come from one return series, so they agree with each other:
+you cannot get a Sharpe that contradicts the drawdown next to it.
 
-## Portfolio rebalancing
+## Rebalancing
 
 ```bash
 frontier rebalance AAPL MSFT KO JPM XOM \
@@ -79,8 +107,8 @@ frontier rebalance AAPL MSFT KO JPM XOM \
   turnover 60.00% of the portfolio
 ```
 
-Shares and dollars, not just weights — a rebalance plan you can place. Turnover
-is printed so you can see the cost before you trade.
+Shares and dollars, not just weights — a plan you can place. Turnover is printed
+so the cost is visible before you trade.
 
 ## Efficient frontier
 
@@ -100,9 +128,8 @@ frontier frontier AAPL MSFT NVDA JPM XOM KO --points 8
   max Sharpe 1.80 at 25.73% return / 13.16% volatility
 ```
 
-Dominating points only: anything costing more risk for less return than another
-point on the curve is dropped before printing, so the table is the frontier and
-not the solver's raw output.
+Points that cost more risk for less return than another point are dropped before
+printing, so the table is the frontier and not the solver's raw output.
 
 ## Python API
 
@@ -134,6 +161,18 @@ frontier --help
 
 Python 3.10+. Core dependencies: numpy, pandas, scipy, scikit-learn, matplotlib,
 click, rich, yfinance.
+
+## Examples
+
+Five runnable scripts in [`example/`](example):
+
+| Script | What it shows |
+|---|---|
+| [`01-performance.py`](example/01-performance.py) | Measure a fixed-weight portfolio |
+| [`02-rebalance.py`](example/02-rebalance.py) | Turn drift into a trade list |
+| [`03-frontier.py`](example/03-frontier.py) | Solve and print the frontier |
+| [`04-max-sharpe.py`](example/04-max-sharpe.py) | The tangency portfolio |
+| [`05-monte-carlo.py`](example/05-monte-carlo.py) | Where random portfolios land |
 
 ## Scope
 
