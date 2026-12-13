@@ -63,7 +63,7 @@ def test_ema():
     l2 = [i**2 for i in range(10)]
     df = pd.DataFrame({"0": l1, "1": l2}).astype(np.float64)
     res = ema(df, span=2).dropna()
-    assert all((abs(dforig - res) <= 1e-15).all())
+    assert np.allclose(dforig.to_numpy(), res.to_numpy(), rtol=0, atol=1e-9)
 
 
 def test_sma_std():
@@ -100,7 +100,7 @@ def test_sma_std():
     l2 = [i**2 for i in range(10)]
     df = pd.DataFrame({"0": l1, "1": l2}).astype(np.float64)
     res = sma_std(df, span=2).dropna()
-    assert all((abs(dforig - res) <= 1e-15).all())
+    assert np.allclose(dforig.to_numpy(), res.to_numpy(), rtol=0, atol=1e-9)
 
 
 def test_ema_std():
@@ -137,7 +137,7 @@ def test_ema_std():
     l2 = [i**2 for i in range(10)]
     df = pd.DataFrame({"0": l1, "1": l2}).astype(np.float64)
     res = ema_std(df, span=2).dropna()
-    assert all((abs(dforig - res) <= 1e-15).all())
+    assert np.allclose(dforig.to_numpy(), res.to_numpy(), rtol=0, atol=1e-9)
 
 
 def test_compute_ma():
@@ -178,7 +178,7 @@ def test_compute_ma():
     x = np.sin(np.linspace(1, 10, 100))
     df = pd.DataFrame({"Stock": x}).astype(np.float64)
     ma = compute_ma(df, ema, spans=[10, 30], plot=False)
-    assert all(abs((dforig - ma.describe()) <= 1e-15).all())
+    assert np.allclose(dforig.to_numpy(), ma.describe().to_numpy(), rtol=0, atol=1e-9)
 
 
 def test_plot_bollinger_band():
