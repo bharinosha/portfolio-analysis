@@ -1,5 +1,5 @@
 [project]
-name = "portfolio-analysis"
+name = "portfolio-analysis-cli"
 version = "0.1.0"
 description = "Portfolio analysis for US stocks in Python and from the command line: performance metrics (CAGR, Sharpe, Sortino, max drawdown, Calmar), efficient frontier, maximum Sharpe and minimum volatility portfolios, Monte Carlo simulation, risk parity and portfolio rebalancing. Live Yahoo Finance prices, no account and no API key."
 readme = "README.md"

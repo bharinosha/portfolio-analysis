@@ -40,7 +40,7 @@ solved over any US universe, and rebalancing orders in shares and dollars. Price
 come from Yahoo Finance, so there is no account, no API key and no vendor.
 
 ```bash
-pip install portfolio-analysis
+pip install portfolio-analysis-cli
 frontier performance AAPL MSFT KO --weights AAPL:0.5,MSFT:0.3,KO:0.2
 ```
 
@@ -160,7 +160,7 @@ annualises internally with `freq=252`.
 ## Install
 
 ```bash
-pip install portfolio-analysis
+pip install portfolio-analysis-cli
 frontier --help
 ```
 
