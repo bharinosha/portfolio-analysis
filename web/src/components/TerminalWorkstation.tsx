@@ -202,7 +202,7 @@ export function TerminalWorkstation() {
 
             <div className="grid gap-5 lg:grid-cols-12">
               {/* Responsive Sortable Holdings Table */}
-              <div className="lg:col-span-8">
+              <div className="min-w-0 lg:col-span-8">
                 <div
                   tabIndex={0}
                   role="region"
@@ -339,7 +339,7 @@ export function TerminalWorkstation() {
               {/* Position & Tax-Lot Inspector Drawer */}
               <aside
                 aria-label={`Tax lot details for ${inspectedHolding.ticker}`}
-                className="flex flex-col justify-between rounded-[3px] border border-[#192638] bg-[#060b13] p-4 lg:col-span-4"
+                className="flex min-w-0 flex-col justify-between rounded-[3px] border border-[#192638] bg-[#060b13] p-4 lg:col-span-4"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 border-b border-[#192638] pb-3">
@@ -446,7 +446,7 @@ export function TerminalWorkstation() {
         >
           <div className="grid gap-6 p-4 sm:p-5 lg:grid-cols-12">
             {/* Fama-French 5-Factor Regression */}
-            <div className="rounded-[3px] border border-[#192638] bg-[#060b13] p-4 lg:col-span-6">
+            <div className="min-w-0 rounded-[3px] border border-[#192638] bg-[#060b13] p-4 lg:col-span-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="text-sm font-bold text-[#e6edf7]">
@@ -532,7 +532,7 @@ export function TerminalWorkstation() {
             </div>
 
             {/* 6x6 Correlation Matrix */}
-            <div className="flex flex-col justify-between rounded-[3px] border border-[#192638] bg-[#060b13] p-4 lg:col-span-6">
+            <div className="flex min-w-0 flex-col justify-between rounded-[3px] border border-[#192638] bg-[#060b13] p-4 lg:col-span-6">
               <div>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
@@ -639,7 +639,7 @@ export function TerminalWorkstation() {
         >
           <div className="grid gap-6 p-4 sm:p-5 lg:grid-cols-12">
             {/* Historical & Synthetic Stress Simulator */}
-            <div className="rounded-[3px] border border-[#192638] bg-[#060b13] p-4 lg:col-span-7">
+            <div className="min-w-0 rounded-[3px] border border-[#192638] bg-[#060b13] p-4 lg:col-span-7">
               <div className="mb-3">
                 <h3 className="text-sm font-bold text-[#e6edf7]">
                   Historical &amp; Synthetic Drawdown Stress Simulator
@@ -739,7 +739,7 @@ export function TerminalWorkstation() {
             </div>
 
             {/* Tax-Loss Harvesting & Wash-Sale Guard */}
-            <div className="flex flex-col justify-between rounded-[3px] border border-[#192638] bg-[#060b13] p-4 lg:col-span-5">
+            <div className="flex min-w-0 flex-col justify-between rounded-[3px] border border-[#192638] bg-[#060b13] p-4 lg:col-span-5">
               <div>
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <div>

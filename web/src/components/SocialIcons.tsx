@@ -1,4 +1,5 @@
-export function GitHubIcon({ className = 'h-4 w-4' }: { className?: string }) {
+/** Official GitHub Octocat glyph (monochrome via currentColor) */
+export function GitHubIcon({ className = 'h-[15px] w-[15px]' }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -11,12 +12,12 @@ export function GitHubIcon({ className = 'h-4 w-4' }: { className?: string }) {
   );
 }
 
-/** Official Telegram paper-plane glyph (#2AABEE) */
-export function TelegramIcon({ className = 'h-4 w-4' }: { className?: string }) {
+/** Official Telegram paper-plane glyph (monochrome via currentColor) */
+export function TelegramIcon({ className = 'h-[15px] w-[15px]' }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="#2AABEE"
+      fill="currentColor"
       aria-hidden="true"
       className={className}
     >
@@ -25,12 +26,12 @@ export function TelegramIcon({ className = 'h-4 w-4' }: { className?: string }) 
   );
 }
 
-/** Official Discord Clyde glyph (#5865F2) */
-export function DiscordIcon({ className = 'h-4 w-4' }: { className?: string }) {
+/** Official Discord Clyde glyph (monochrome via currentColor) */
+export function DiscordIcon({ className = 'h-[15px] w-[15px]' }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="#5865F2"
+      fill="currentColor"
       aria-hidden="true"
       className={className}
     >

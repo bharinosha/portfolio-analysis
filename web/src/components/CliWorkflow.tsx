@@ -5,7 +5,7 @@ import { CLI_SNIPPETS, type CliSnippet } from '../data/portfolioData';
 const INSTALL_METHODS = [
   { id: 'npx', label: 'npx', cmd: 'npx portfolio-analysis@latest init' },
   { id: 'pipx', label: 'pipx', cmd: 'pipx install portfolio-analysis && pa init' },
-  { id: 'docker', label: 'Docker', cmd: 'docker run -p 4173:4173 -v ~/.pa:/data ghcr.io/portfolio-analysis/pa' },
+  { id: 'docker', label: 'Docker', cmd: 'docker run -p 4173:4173 -v ~/.pa:/data ghcr.io/bharinosha/portfolio-analysis' },
   { id: 'cargo', label: 'Cargo', cmd: 'cargo install portfolio-analysis-cli && pa serve' },
 ] as const;
 
@@ -45,7 +45,7 @@ export function CliWorkflow() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-8 lg:grid-cols-12">
           {/* Left Column: Setup & 3-Step Pipeline */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="mb-2 inline-flex items-center gap-2 text-xs font-semibold tracking-widest text-[#22d3ee] uppercase">
               <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
               <span>CLI &amp; Self-Hosted Pipeline</span>
@@ -85,7 +85,7 @@ export function CliWorkflow() {
                 ))}
               </div>
               <div className="flex items-center justify-between gap-2 px-3.5 py-3">
-                <code className="overflow-x-auto text-xs whitespace-nowrap text-[#e6edf7]">
+                <code className="min-w-0 overflow-x-auto text-xs whitespace-nowrap text-[#e6edf7]">
                   <span className="mr-2 select-none text-[#22d3ee]">$</span>
                   {activeInstall.cmd}
                 </code>
@@ -143,7 +143,7 @@ export function CliWorkflow() {
           </div>
 
           {/* Right Column: Interactive ANSI CLI Preview */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="term-panel-accent overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#192638] bg-[#0c1422] px-3.5 py-2.5">
                 <div

@@ -1,4 +1,4 @@
-import { useState, type MouseEvent, type KeyboardEvent } from 'react';
+import { useState } from 'react';
 import { Menu, Terminal, X, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { DiscordIcon, GitHubIcon, TelegramIcon } from './SocialIcons';
 import { TICKER_TAPE } from '../data/portfolioData';
@@ -18,18 +18,6 @@ interface NavbarProps {
 export function Navbar({ onCopyDiscord }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleDiscordClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    onCopyDiscord();
-  };
-
-  const handleDiscordKeyDown = (e: KeyboardEvent<HTMLAnchorElement>) => {
-    if (e.key === ' ') {
-      e.preventDefault();
-      onCopyDiscord();
-    }
-  };
-
   return (
     <>
       {/* Top single-row US-market telemetry ticker strip (separate from sticky header so layers never collide) */}
@@ -39,7 +27,7 @@ export function Navbar({ onCopyDiscord }: NavbarProps) {
       >
         <div className="mx-auto grid h-full max-w-7xl grid-cols-[auto_minmax(0,1fr)] items-center px-4 sm:px-6 lg:px-8">
           {/* Dedicated non-overlapping badge slot */}
-          <div className="relative z-10 flex h-full shrink-0 items-center gap-2 whitespace-nowrap border-r border-[#192638] bg-[#060b13] pr-3 text-[#22d3ee]">
+          <div className="ticker-badge relative z-10 flex h-full shrink-0 items-center gap-2 whitespace-nowrap border-r border-[#192638] bg-[#060b13] pr-3 text-[#22d3ee]">
             <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#34d399]" aria-hidden="true" />
             <span className="font-semibold tracking-wider uppercase">US-EQ</span>
             <span className="hidden text-[#7489a6] sm:inline">LOCAL ENGINE</span>
@@ -134,50 +122,54 @@ export function Navbar({ onCopyDiscord }: NavbarProps) {
             ))}
           </nav>
 
-          {/* Top-right contact & action cluster (visible at all widths without collision) */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {/* Telegram */}
-            <a
-              href="https://t.me/yyexe"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Contact on Telegram (@yyexe)"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-[#192638] bg-[#080e18] transition-colors hover:border-[#2AABEE]/60 hover:bg-[#0c1422]"
+          {/* Top-right monochrome contact & action cluster */}
+          <div className="flex shrink-0 items-center gap-2">
+            {/* Grouped monochrome contact + repo icon rail (transparent at rest, subtle hover accent) */}
+            <div
+              className="inline-flex items-center divide-x divide-[#1b293d] rounded-[3px] border border-[#1b293d] bg-transparent"
+              role="group"
+              aria-label="Community and source links"
             >
-              <TelegramIcon className="h-4 w-4" />
-            </a>
+              {/* Telegram */}
+              <a
+                href="https://t.me/yyexe"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contact on Telegram (@yyexe)"
+                title="Telegram: @yyexe"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-[#8a9cb5] transition-colors duration-150 hover:bg-white/[0.04] hover:text-[#2AABEE] focus-visible:z-10"
+              >
+                <TelegramIcon className="h-[15px] w-[15px]" />
+              </a>
 
-            {/* Discord (copy handle yyexee) */}
-            <a
-              href="https://discord.com"
-              rel="noopener noreferrer"
-              aria-label="Copy Discord handle yyexee"
-              onClick={handleDiscordClick}
-              onKeyDown={handleDiscordKeyDown}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-[#192638] bg-[#080e18] transition-colors hover:border-[#5865F2]/60 hover:bg-[#0c1422]"
-            >
-              <DiscordIcon className="h-4 w-4" />
-            </a>
+              {/* Discord (button — never navigates, copies yyexee) */}
+              <button
+                type="button"
+                aria-label="Copy Discord handle yyexee"
+                title="Copy Discord handle: yyexee"
+                onClick={onCopyDiscord}
+                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center text-[#8a9cb5] transition-colors duration-150 hover:bg-white/[0.04] hover:text-[#818cf8] focus-visible:z-10"
+              >
+                <DiscordIcon className="h-[15px] w-[15px]" />
+              </button>
 
-            {/* GitHub */}
-            <a
-              href="https://github.com/portfolio-analysis/portfolio-analysis"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Portfolio Analysis GitHub repository"
-              className="tnum inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-[3px] border border-[#192638] bg-[#080e18] px-2.5 text-xs font-medium text-[#e6edf7] transition-colors hover:border-[#2b405d] hover:bg-[#0c1422] sm:px-3"
-            >
-              <GitHubIcon className="h-4 w-4 text-[#a78bfa]" />
-              <span className="hidden md:inline">Star</span>
-              <span className="hidden border-l border-[#192638] pl-2 text-[#96a8c1] md:inline">
-                4.8k
-              </span>
-            </a>
+              {/* GitHub */}
+              <a
+                href="https://github.com/bharinosha/portfolio-analysis"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Portfolio Analysis GitHub repository"
+                title="GitHub: bharinosha/portfolio-analysis"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-[#8a9cb5] transition-colors duration-150 hover:bg-white/[0.04] hover:text-[#e6edf7] focus-visible:z-10"
+              >
+                <GitHubIcon className="h-[15px] w-[15px]" />
+              </a>
+            </div>
 
             {/* Quickstart CTA */}
             <a
               href="#cli"
-              className="hidden h-9 shrink-0 items-center gap-1.5 rounded-[3px] bg-[#22d3ee] px-3.5 text-xs font-bold whitespace-nowrap text-[#04070c] transition-colors hover:bg-[#5ce1f6] sm:inline-flex"
+              className="hidden h-8 shrink-0 items-center gap-1.5 rounded-[3px] bg-[#22d3ee] px-3 text-xs font-bold whitespace-nowrap text-[#04070c] transition-colors hover:bg-[#5ce1f6] sm:inline-flex"
             >
               <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Quickstart</span>
@@ -186,7 +178,7 @@ export function Navbar({ onCopyDiscord }: NavbarProps) {
             {/* Mobile / tablet menu button */}
             <button
               type="button"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-[#192638] bg-[#080e18] text-[#e6edf7] lg:hidden"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] border border-[#1b293d] bg-transparent text-[#8a9cb5] transition-colors hover:bg-white/[0.04] hover:text-[#e6edf7] lg:hidden"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}

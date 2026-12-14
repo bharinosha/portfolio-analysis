@@ -1,4 +1,4 @@
-import { useState, type MouseEvent, type KeyboardEvent } from 'react';
+import { useState } from 'react';
 import {
   Check,
   ChevronDown,
@@ -15,18 +15,6 @@ interface CompareAndFaqProps {
 
 export function CompareAndFaq({ onCopyDiscord }: CompareAndFaqProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const handleDiscordClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    onCopyDiscord();
-  };
-
-  const handleDiscordKeyDown = (e: KeyboardEvent<HTMLAnchorElement>) => {
-    if (e.key === ' ') {
-      e.preventDefault();
-      onCopyDiscord();
-    }
-  };
 
   return (
     <>
@@ -193,10 +181,10 @@ export function CompareAndFaq({ onCopyDiscord }: CompareAndFaqProps) {
                 <span>Run npx portfolio-analysis init</span>
               </a>
               <a
-                href="https://github.com/portfolio-analysis/portfolio-analysis"
+                href="https://github.com/bharinosha/portfolio-analysis"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-[3px] border border-[#2b405d] bg-[#080e18] px-5 text-xs font-semibold text-[#e6edf7] transition-colors hover:border-[#a78bfa] hover:text-[#a78bfa]"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-[3px] border border-[#2b405d] bg-[#080e18] px-5 text-xs font-semibold text-[#e6edf7] transition-colors hover:border-[#3d577c] hover:bg-[#0c1422]"
               >
                 <GitHubIcon className="h-4 w-4" />
                 <span>Browse Source on GitHub</span>
@@ -240,37 +228,40 @@ export function CompareAndFaq({ onCopyDiscord }: CompareAndFaqProps) {
               </a>
             </nav>
 
-            {/* Repeated Contact Links: Telegram, Discord, GitHub */}
-            <div className="flex items-center gap-2">
+            {/* Repeated Contact Links: Telegram, Discord, GitHub (monochrome until hover) */}
+            <div
+              className="inline-flex self-start items-center divide-x divide-[#1b293d] rounded-[3px] border border-[#1b293d] bg-transparent md:self-auto"
+              role="group"
+              aria-label="Footer community and source links"
+            >
               <a
                 href="https://t.me/yyexe"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contact on Telegram (@yyexe)"
-                className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-[#192638] bg-[#080e18] px-2.5 text-[11px] font-medium text-[#e6edf7] transition-colors hover:border-[#2AABEE]/60 hover:bg-[#0c1422]"
+                title="Telegram: @yyexe"
+                className="inline-flex h-8 w-8 items-center justify-center text-[#8a9cb5] transition-colors duration-150 hover:bg-white/[0.04] hover:text-[#2AABEE] focus-visible:z-10"
               >
-                <TelegramIcon className="h-3.5 w-3.5" />
-                <span>Telegram</span>
+                <TelegramIcon className="h-[15px] w-[15px]" />
               </a>
-              <a
-                href="https://discord.com"
-                rel="noopener noreferrer"
+              <button
+                type="button"
                 aria-label="Copy Discord handle yyexee"
-                onClick={handleDiscordClick}
-                onKeyDown={handleDiscordKeyDown}
-                className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-[#192638] bg-[#080e18] px-2.5 text-[11px] font-medium text-[#e6edf7] transition-colors hover:border-[#5865F2]/60 hover:bg-[#0c1422]"
+                title="Copy Discord handle: yyexee"
+                onClick={onCopyDiscord}
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center text-[#8a9cb5] transition-colors duration-150 hover:bg-white/[0.04] hover:text-[#818cf8] focus-visible:z-10"
               >
-                <DiscordIcon className="h-3.5 w-3.5" />
-                <span>yyexee</span>
-              </a>
+                <DiscordIcon className="h-[15px] w-[15px]" />
+              </button>
               <a
-                href="https://github.com/portfolio-analysis/portfolio-analysis"
+                href="https://github.com/bharinosha/portfolio-analysis"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Portfolio Analysis GitHub repository"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-[3px] border border-[#192638] bg-[#080e18] text-[#a78bfa] transition-colors hover:border-[#2b405d] hover:bg-[#0c1422]"
+                title="GitHub: bharinosha/portfolio-analysis"
+                className="inline-flex h-8 w-8 items-center justify-center text-[#8a9cb5] transition-colors duration-150 hover:bg-white/[0.04] hover:text-[#e6edf7] focus-visible:z-10"
               >
-                <GitHubIcon className="h-4 w-4" />
+                <GitHubIcon className="h-[15px] w-[15px]" />
               </a>
             </div>
           </div>

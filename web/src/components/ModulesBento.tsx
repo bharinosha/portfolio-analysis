@@ -42,7 +42,7 @@ export function ModulesBento() {
       {/* Asymmetric 12-column terminal Bento grid */}
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Card 1 (7 cols): TWR & XIRR Attribution */}
-        <article className="term-panel flex flex-col justify-between p-5 lg:col-span-7">
+        <article className="term-panel flex min-w-0 flex-col justify-between p-5 lg:col-span-7">
           <div>
             <div className="mb-3 flex items-center justify-between">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#22d3ee]/35 bg-[#22d3ee]/10 text-[#22d3ee]">
@@ -85,7 +85,7 @@ export function ModulesBento() {
         </article>
 
         {/* Card 2 (5 cols): Broker-Agnostic Parsers */}
-        <article className="term-panel flex flex-col justify-between p-5 lg:col-span-5">
+        <article className="term-panel flex min-w-0 flex-col justify-between p-5 lg:col-span-5">
           <div>
             <div className="mb-3 flex items-center justify-between">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#a78bfa]/35 bg-[#a78bfa]/10 text-[#a78bfa]">
@@ -130,7 +130,7 @@ export function ModulesBento() {
         </article>
 
         {/* Card 3 (4 cols): Tax-Lot & Wash-Sale Engine */}
-        <article className="term-panel flex flex-col justify-between p-5 lg:col-span-4">
+        <article className="term-panel flex min-w-0 flex-col justify-between p-5 lg:col-span-4">
           <div>
             <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#22d3ee]/35 bg-[#22d3ee]/10 text-[#22d3ee]">
               <Scale className="h-4 w-4" aria-hidden="true" />
@@ -150,7 +150,7 @@ export function ModulesBento() {
         </article>
 
         {/* Card 4 (4 cols): Brinson & Factor Attribution */}
-        <article className="term-panel flex flex-col justify-between p-5 lg:col-span-4">
+        <article className="term-panel flex min-w-0 flex-col justify-between p-5 lg:col-span-4">
           <div>
             <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#a78bfa]/35 bg-[#a78bfa]/10 text-[#a78bfa]">
               <GitBranch className="h-4 w-4" aria-hidden="true" />
@@ -176,7 +176,7 @@ export function ModulesBento() {
         </article>
 
         {/* Card 5 (4 cols): Local-First SQLite + DuckDB */}
-        <article className="term-panel flex flex-col justify-between p-5 lg:col-span-4">
+        <article className="term-panel flex min-w-0 flex-col justify-between p-5 lg:col-span-4">
           <div>
             <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#34d399]/35 bg-[#34d399]/10 text-[#34d399]">
               <Database className="h-4 w-4" aria-hidden="true" />

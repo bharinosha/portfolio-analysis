@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 :root {
   color-scheme: dark;
@@ -124,7 +124,7 @@
   border-block-end: 2px solid var(--accent-cyan);
 }
 
-/* Marquee ticker tape 鈥?strictly single row across all widths & motion modes */
+/* Marquee ticker tape — strictly single row across all widths & motion modes */
 @keyframes ticker-scroll {
   0% {
     transform: translateX(0);
@@ -334,8 +334,5 @@
   }
 }
 
-/* Grid children must be allowed to shrink below their content intrinsic width.
-   Without this, a wide table inside a column forces the whole page to scroll sideways on mobile. */
-.grid > * {
-  min-width: 0;
-}
+/* Grid children must be allowed to shrink below their content intrinsic width. */
+.grid > * { min-width: 0; }

@@ -21,6 +21,7 @@ const DISCORD_HANDLE = 'yyexee';
 function copyTextSafe(text: string): Promise<void> {
   if (navigator.clipboard?.writeText) {
     return navigator.clipboard.writeText(text).catch(() => {
+      const prev = document.activeElement as HTMLElement | null;
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.setAttribute('readonly', '');
@@ -30,8 +31,10 @@ function copyTextSafe(text: string): Promise<void> {
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
+      prev?.focus({ preventScroll: true });
     });
   }
+  const prev = document.activeElement as HTMLElement | null;
   const ta = document.createElement('textarea');
   ta.value = text;
   ta.setAttribute('readonly', '');
@@ -41,6 +44,7 @@ function copyTextSafe(text: string): Promise<void> {
   ta.select();
   document.execCommand('copy');
   document.body.removeChild(ta);
+  prev?.focus({ preventScroll: true });
   return Promise.resolve();
 }
 
@@ -111,7 +115,7 @@ export function App() {
 
                 {/* Primary copyable CLI bar */}
                 <div className="mt-6 flex items-center justify-between gap-2 rounded-[3px] border border-[#2b405d] bg-[#080e18] p-1.5 pl-3.5">
-                  <code className="tnum min-w-0 overflow-x-auto text-xs whitespace-nowrap text-[#e6edf7]">
+                  <code className="tnum min-w-0 overflow-x-auto text-[11px] whitespace-nowrap text-[#e6edf7] sm:text-xs">
                     <span className="mr-2 select-none text-[#22d3ee]">$</span>
                     {QUICK_CMD}
                   </code>
@@ -146,10 +150,10 @@ export function App() {
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                   <a
-                    href="https://github.com/portfolio-analysis/portfolio-analysis"
+                    href="https://github.com/bharinosha/portfolio-analysis"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-2 rounded-[3px] border border-[#192638] bg-[#080e18] px-4 text-xs font-semibold text-[#e6edf7] transition-colors hover:border-[#a78bfa]/60 hover:text-[#a78bfa]"
+                    className="inline-flex min-h-[40px] items-center gap-2 rounded-[3px] border border-[#192638] bg-[#080e18] px-4 text-xs font-semibold text-[#e6edf7] transition-colors hover:border-[#2b405d] hover:bg-[#0c1422]"
                   >
                     <GitHubIcon className="h-3.5 w-3.5" />
                     <span>GitHub</span>
@@ -207,15 +211,15 @@ export function App() {
         role="status"
         aria-live="polite"
         aria-atomic="true"
-        className={`pointer-events-none fixed right-4 bottom-4 z-50 transition-all duration-150 ${
+        className={`pointer-events-none fixed top-[72px] right-4 z-50 transition-all duration-150 ${
           discordToastOpen
             ? 'translate-y-0 opacity-100'
-            : 'translate-y-2 opacity-0'
+            : '-translate-y-2 opacity-0'
         }`}
       >
         {discordToastOpen && (
-          <div className="inline-flex items-center gap-2 rounded-[3px] border border-[#5865F2]/60 bg-[#080e18] px-3.5 py-2 text-xs font-semibold text-[#e6edf7] shadow-lg">
-            <DiscordIcon className="h-4 w-4 shrink-0" />
+          <div className="inline-flex items-center gap-2 rounded-[3px] border border-[#2b405d] bg-[#080e18] px-3.5 py-2 text-xs font-semibold text-[#e6edf7] shadow-lg">
+            <DiscordIcon className="h-3.5 w-3.5 shrink-0 text-[#818cf8]" />
             <span>copied: {DISCORD_HANDLE}</span>
           </div>
         )}
