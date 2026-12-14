@@ -26,8 +26,8 @@ BASE = "https://bharinosha.github.io/portfolio-analysis/"
 REPO = "https://github.com/bharinosha/portfolio-analysis"
 
 # Contact links for the header. Change these two lines to move the funnel.
-TELEGRAM = "https://t.me/xiaomajiang9919"
-EMAIL = "mailto:hello@example.com"   # TODO: replace with the project address
+TELEGRAM = "https://t.me/yyexe"
+DISCORD = "yyexee"          # Discord handle, copied to the clipboard on click
 
 TEXT = "#e7eef8"
 ACC = "#22d3ee"
@@ -386,8 +386,8 @@ color:var(--mut);margin:0 5px 7px 0}}
       <a class="cta" href="{TELEGRAM}" title="Telegram" aria-label="Telegram" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M11.94 2.4c-5.28 0-9.56 4.28-9.56 9.56s4.28 9.56 9.56 9.56 9.56-4.28 9.56-9.56S17.22 2.4 11.94 2.4Zm4.44 6.53-1.49 7.03c-.11.5-.4.62-.81.39l-2.25-1.66-1.09 1.05c-.12.12-.22.22-.45.22l.16-2.3 4.19-3.79c.18-.16-.04-.25-.28-.09l-5.18 3.26-2.23-.7c-.48-.15-.49-.48.1-.71l8.72-3.36c.4-.15.75.09.61.66Z"/></svg>
       </a>
-      <a class="cta" href="{EMAIL}" title="Email" aria-label="Email">
-        <svg viewBox="0 0 16 16"><path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 12.251c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V5.809L8.38 9.397a.75.75 0 0 1-.76 0L1.5 5.809v6.442Zm13-8.181v-.32a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25v.32L8 7.88Z"/></svg>
+      <a class="cta" href="#" id="discordBtn" title="Discord: {DISCORD} (click to copy)" aria-label="Discord">
+        <svg viewBox="0 0 24 24"><path d="M19.62 5.06A16.4 16.4 0 0 0 15.6 3.8a.06.06 0 0 0-.06.03c-.17.3-.36.7-.5 1.01a15.3 15.3 0 0 0-4.58 0c-.14-.32-.33-.71-.5-1.01a.06.06 0 0 0-.07-.03A16.4 16.4 0 0 0 5.9 5.06a.06.06 0 0 0-.03.03C3.2 9.05 2.5 12.94 2.85 16.78a.07.07 0 0 0 .03.04 16.5 16.5 0 0 0 4.96 2.5.07.07 0 0 0 .07-.02c.38-.52.72-1.07 1.01-1.65a.06.06 0 0 0-.03-.09 10.9 10.9 0 0 1-1.55-.74.06.06 0 0 1 0-.1c.1-.08.21-.16.31-.24a.06.06 0 0 1 .07 0 11.8 11.8 0 0 0 10.02 0 .06.06 0 0 1 .07 0c.1.09.2.17.31.24a.06.06 0 0 1 0 .1c-.5.29-1.01.53-1.56.74a.06.06 0 0 0-.03.09c.3.57.63 1.12 1.01 1.64a.07.07 0 0 0 .07.03 16.4 16.4 0 0 0 4.97-2.5.07.07 0 0 0 .03-.04c.42-4.44-.7-8.29-2.98-11.69a.05.05 0 0 0-.02-.03ZM9.3 14.3c-.96 0-1.76-.88-1.76-1.96s.78-1.97 1.76-1.97c.99 0 1.78.89 1.76 1.97 0 1.08-.78 1.96-1.76 1.96Zm6.5 0c-.96 0-1.76-.88-1.76-1.96s.78-1.97 1.76-1.97c.99 0 1.78.89 1.76 1.97 0 1.08-.77 1.96-1.76 1.96Z"/></svg>
       </a>
       <a href="{REPO}" title="GitHub" aria-label="GitHub">
         <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -580,7 +580,7 @@ frontier frontier AAPL MSFT NVDA JPM XOM KO --points 12</pre>
 <div class="follow reveal">
   <span class="ft">Questions, feedback or a bug?</span>
   <a class="fbtn" href="{TELEGRAM}" target="_blank" rel="noopener">Telegram</a>
-  <a class="fbtn" href="{EMAIL}">Email</a>
+  <a class="fbtn" href="#" id="discordBtn2" data-id="{DISCORD}">Discord  ·  {DISCORD}</a>
   <a class="fbtn" href="{REPO}/issues">Open an issue</a>
 </div>
 <footer>Research tooling, not investment advice. Historical returns are a weak estimator of future returns.
@@ -630,6 +630,24 @@ Data: Yahoo Finance. <a href="methodology.html">Methodology</a> · <a href="{REP
     es.forEach(function(e){{ if(e.isIntersecting){{ e.target.classList.add('in'); io3.unobserve(e.target); }} }});
   }},{{threshold:.25}});
   document.querySelectorAll('polyline.draw').forEach(function(pl){{ io3.observe(pl); }});
+
+  // copy the Discord handle
+  function copyDiscord(ev){{
+    if(ev) ev.preventDefault();
+    var handle="{DISCORD}";
+    if(navigator.clipboard) navigator.clipboard.writeText(handle).catch(function(){{}});
+    document.querySelectorAll('[data-copied]').forEach(function(n){{n.remove();}});
+    var tip=document.createElement('span');
+    tip.setAttribute('data-copied','1');
+    tip.textContent='copied: '+handle;
+    tip.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#0b1422;'+
+      'border:1px solid #22d3ee;color:#e7eef8;padding:8px 16px;border-radius:9px;font-size:12.5px;z-index:99;'+
+      'font-family:ui-monospace,monospace;box-shadow:0 10px 30px -10px rgba(34,211,238,.6)';
+    document.body.appendChild(tip);
+    setTimeout(function(){{tip.remove();}}, 1900);
+  }}
+  var d1=document.getElementById('discordBtn'); if(d1) d1.addEventListener('click', copyDiscord);
+  var d2=document.getElementById('discordBtn2'); if(d2) d2.addEventListener('click', copyDiscord);
 
   // cursor spotlight on panels
   document.querySelectorAll('.panel,.card').forEach(function(card){{
