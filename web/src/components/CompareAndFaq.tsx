@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type MouseEvent, type KeyboardEvent } from 'react';
 import {
   Check,
   ChevronDown,
@@ -6,18 +6,34 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
-import { GitHubIcon } from './GitHubIcon';
+import { DiscordIcon, GitHubIcon, TelegramIcon } from './SocialIcons';
 import { COMPARISON_ROWS, FAQ_ITEMS } from '../data/portfolioData';
 
-export function CompareAndFaq() {
+interface CompareAndFaqProps {
+  onCopyDiscord: () => void;
+}
+
+export function CompareAndFaq({ onCopyDiscord }: CompareAndFaqProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const handleDiscordClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    onCopyDiscord();
+  };
+
+  const handleDiscordKeyDown = (e: KeyboardEvent<HTMLAnchorElement>) => {
+    if (e.key === ' ') {
+      e.preventDefault();
+      onCopyDiscord();
+    }
+  };
 
   return (
     <>
       {/* Comparison Matrix */}
       <section
         id="compare"
-        className="scroll-reveal mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
+        className="scroll-reveal scroll-mt-20 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
       >
         <div className="mb-8 max-w-2xl">
           <div className="mb-2 text-xs font-semibold tracking-widest text-[#22d3ee] uppercase">
@@ -94,10 +110,10 @@ export function CompareAndFaq() {
         </div>
       </section>
 
-      {/* FAQ Accordion (accessible heading + button disclosure, no headings inside <summary>) */}
+      {/* FAQ Accordion */}
       <section
         id="faq"
-        className="scroll-reveal mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20"
+        className="scroll-reveal scroll-mt-20 mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20"
       >
         <div className="mb-8">
           <div className="mb-2 text-xs font-semibold tracking-widest text-[#a78bfa] uppercase">
@@ -179,7 +195,7 @@ export function CompareAndFaq() {
               <a
                 href="https://github.com/portfolio-analysis/portfolio-analysis"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-[42px] items-center gap-2 rounded-[3px] border border-[#2b405d] bg-[#080e18] px-5 text-xs font-semibold text-[#e6edf7] transition-colors hover:border-[#a78bfa] hover:text-[#a78bfa]"
               >
                 <GitHubIcon className="h-4 w-4" />
@@ -192,39 +208,80 @@ export function CompareAndFaq() {
 
       {/* Structured Footer */}
       <footer className="border-t border-[#192638] bg-[#04070c]">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 py-10 text-xs text-[#7489a6] sm:px-6 md:flex-row md:items-center lg:px-8">
-          <div className="flex items-center gap-3">
-            <span className="flex h-7 w-7 items-center justify-center rounded-[3px] border border-[#22d3ee]/40 bg-[#080e18] text-[11px] font-bold text-[#22d3ee]">
-              PA
-            </span>
-            <div>
-              <div className="font-semibold text-[#e6edf7]">Portfolio Analysis</div>
-              <div className="tnum text-[11px] text-[#7489a6]">
-                Open-source US-stock portfolio analytics · MIT License
+        <div className="mx-auto max-w-7xl px-4 py-10 text-xs text-[#7489a6] sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+            <div className="flex items-center gap-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-[#22d3ee]/40 bg-[#080e18] text-[11px] font-bold text-[#22d3ee]">
+                PA
+              </span>
+              <div>
+                <div className="font-semibold text-[#e6edf7]">Portfolio Analysis</div>
+                <div className="tnum text-[11px] text-[#7489a6]">
+                  Open-source US-stock portfolio analytics · MIT License
+                </div>
               </div>
+            </div>
+
+            <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href="#terminal" className="hover:text-[#22d3ee]">
+                Live Terminal
+              </a>
+              <a href="#modules" className="hover:text-[#22d3ee]">
+                Architecture
+              </a>
+              <a href="#cli" className="hover:text-[#22d3ee]">
+                CLI Docs
+              </a>
+              <a href="#compare" className="hover:text-[#22d3ee]">
+                Comparison
+              </a>
+              <a href="#faq" className="hover:text-[#22d3ee]">
+                FAQ
+              </a>
+            </nav>
+
+            {/* Repeated Contact Links: Telegram, Discord, GitHub */}
+            <div className="flex items-center gap-2">
+              <a
+                href="https://t.me/yyexe"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contact on Telegram (@yyexe)"
+                className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-[#192638] bg-[#080e18] px-2.5 text-[11px] font-medium text-[#e6edf7] transition-colors hover:border-[#2AABEE]/60 hover:bg-[#0c1422]"
+              >
+                <TelegramIcon className="h-3.5 w-3.5" />
+                <span>Telegram</span>
+              </a>
+              <a
+                href="https://discord.com"
+                rel="noopener noreferrer"
+                aria-label="Copy Discord handle yyexee"
+                onClick={handleDiscordClick}
+                onKeyDown={handleDiscordKeyDown}
+                className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-[#192638] bg-[#080e18] px-2.5 text-[11px] font-medium text-[#e6edf7] transition-colors hover:border-[#5865F2]/60 hover:bg-[#0c1422]"
+              >
+                <DiscordIcon className="h-3.5 w-3.5" />
+                <span>yyexee</span>
+              </a>
+              <a
+                href="https://github.com/portfolio-analysis/portfolio-analysis"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Portfolio Analysis GitHub repository"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-[3px] border border-[#192638] bg-[#080e18] text-[#a78bfa] transition-colors hover:border-[#2b405d] hover:bg-[#0c1422]"
+              >
+                <GitHubIcon className="h-4 w-4" />
+              </a>
             </div>
           </div>
 
-          <nav aria-label="Footer" className="flex flex-wrap items-center gap-5">
-            <a href="#terminal" className="hover:text-[#22d3ee]">
-              Live Terminal
-            </a>
-            <a href="#modules" className="hover:text-[#22d3ee]">
-              Architecture
-            </a>
-            <a href="#cli" className="hover:text-[#22d3ee]">
-              CLI Docs
-            </a>
-            <a href="#compare" className="hover:text-[#22d3ee]">
-              Comparison
-            </a>
-            <a href="#faq" className="hover:text-[#22d3ee]">
-              FAQ
-            </a>
-          </nav>
-
-          <div className="tnum text-[11px] text-[#7489a6]">
-            Sample data shown is illustrative · Not investment advice
+          <div className="mt-6 flex flex-col justify-between gap-2 border-t border-[#131f30] pt-5 text-[11px] text-[#7489a6] sm:flex-row sm:items-center">
+            <p className="m-0">
+              this site is not affiliated with or endorsed by Telegram, Discord or GitHub.
+            </p>
+            <p className="tnum m-0">
+              Sample data shown is illustrative · Not investment advice
+            </p>
           </div>
         </div>
       </footer>

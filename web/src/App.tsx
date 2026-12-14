@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -7,7 +7,7 @@ import {
   Lock,
   Terminal,
 } from 'lucide-react';
-import { GitHubIcon } from './components/GitHubIcon';
+import { DiscordIcon, GitHubIcon } from './components/SocialIcons';
 import { Navbar } from './components/Navbar';
 import { HeroTerminal } from './components/HeroTerminal';
 import { TerminalWorkstation } from './components/TerminalWorkstation';
@@ -16,18 +16,62 @@ import { CliWorkflow } from './components/CliWorkflow';
 import { CompareAndFaq } from './components/CompareAndFaq';
 
 const QUICK_CMD = 'npx portfolio-analysis@latest init';
+const DISCORD_HANDLE = 'yyexee';
+
+function copyTextSafe(text: string): Promise<void> {
+  if (navigator.clipboard?.writeText) {
+    return navigator.clipboard.writeText(text).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    });
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  return Promise.resolve();
+}
 
 export function App() {
   const [copiedHero, setCopiedHero] = useState(false);
+  const [discordToastOpen, setDiscordToastOpen] = useState(false);
+  const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyDiscord = useCallback(() => {
+    void copyTextSafe(DISCORD_HANDLE);
+    setDiscordToastOpen(true);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setDiscordToastOpen(false);
+    }, 2400);
+  }, []);
 
   const handleHeroCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(QUICK_CMD);
-      setCopiedHero(true);
-      window.setTimeout(() => setCopiedHero(false), 1800);
-    } catch {
-      setCopiedHero(false);
-    }
+    await copyTextSafe(QUICK_CMD);
+    setCopiedHero(true);
+    window.setTimeout(() => setCopiedHero(false), 1800);
   };
 
   return (
@@ -36,7 +80,7 @@ export function App() {
         Skip to main content
       </a>
 
-      <Navbar />
+      <Navbar onCopyDiscord={handleCopyDiscord} />
 
       <main>
         {/* HERO COMMAND DECK */}
@@ -44,7 +88,7 @@ export function App() {
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
               {/* Left 5 cols: Value Prop + CLI Copy + CTAs */}
-              <div className="lg:col-span-5">
+              <div className="min-w-0 lg:col-span-5">
                 <div className="mb-4 inline-flex items-center gap-2 rounded-[2px] border border-[#22d3ee]/35 bg-[#080e18] px-2.5 py-1 text-[11px] font-semibold text-[#22d3ee]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#22d3ee]" aria-hidden="true" />
                   <span>OPEN SOURCE · MIT · US EQUITIES</span>
@@ -67,7 +111,7 @@ export function App() {
 
                 {/* Primary copyable CLI bar */}
                 <div className="mt-6 flex items-center justify-between gap-2 rounded-[3px] border border-[#2b405d] bg-[#080e18] p-1.5 pl-3.5">
-                  <code className="tnum overflow-x-auto text-xs whitespace-nowrap text-[#e6edf7]">
+                  <code className="tnum min-w-0 overflow-x-auto text-xs whitespace-nowrap text-[#e6edf7]">
                     <span className="mr-2 select-none text-[#22d3ee]">$</span>
                     {QUICK_CMD}
                   </code>
@@ -104,7 +148,7 @@ export function App() {
                   <a
                     href="https://github.com/portfolio-analysis/portfolio-analysis"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex min-h-[40px] items-center gap-2 rounded-[3px] border border-[#192638] bg-[#080e18] px-4 text-xs font-semibold text-[#e6edf7] transition-colors hover:border-[#a78bfa]/60 hover:text-[#a78bfa]"
                   >
                     <GitHubIcon className="h-3.5 w-3.5" />
@@ -113,7 +157,7 @@ export function App() {
                 </div>
 
                 {/* Compact Engineering Proof Strip */}
-                <ul className="tnum mt-7 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[#152132] pt-5 text-[11px] text-[#96a8c1]">
+                <ul className="tnum mt-7 grid grid-cols-1 gap-x-4 gap-y-2 border-t border-[#152132] pt-5 text-[11px] text-[#96a8c1] sm:grid-cols-2">
                   <li className="flex items-center gap-2">
                     <Lock className="h-3.5 w-3.5 shrink-0 text-[#34d399]" aria-hidden="true" />
                     <span>100% local · Zero telemetry</span>
@@ -138,7 +182,7 @@ export function App() {
               </div>
 
               {/* Right 7 cols: Live Interactive Hero Terminal */}
-              <div className="lg:col-span-7">
+              <div className="min-w-0 lg:col-span-7">
                 <HeroTerminal />
               </div>
             </div>
@@ -155,8 +199,27 @@ export function App() {
         <CliWorkflow />
 
         {/* COMPARISON MATRIX, FAQ & FOOTER */}
-        <CompareAndFaq />
+        <CompareAndFaq onCopyDiscord={handleCopyDiscord} />
       </main>
+
+      {/* Discord handle copy toast */}
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className={`pointer-events-none fixed right-4 bottom-4 z-50 transition-all duration-150 ${
+          discordToastOpen
+            ? 'translate-y-0 opacity-100'
+            : 'translate-y-2 opacity-0'
+        }`}
+      >
+        {discordToastOpen && (
+          <div className="inline-flex items-center gap-2 rounded-[3px] border border-[#5865F2]/60 bg-[#080e18] px-3.5 py-2 text-xs font-semibold text-[#e6edf7] shadow-lg">
+            <DiscordIcon className="h-4 w-4 shrink-0" />
+            <span>copied: {DISCORD_HANDLE}</span>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

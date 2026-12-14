@@ -116,7 +116,7 @@ export function TerminalWorkstation() {
   return (
     <section
       id="terminal"
-      className="scroll-reveal mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
+      className="scroll-reveal scroll-mt-20 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
     >
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>

@@ -23,7 +23,7 @@ export function ModulesBento() {
   return (
     <section
       id="modules"
-      className="scroll-reveal mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
+      className="scroll-reveal scroll-mt-20 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
     >
       <div className="mb-10 max-w-2xl">
         <div className="mb-2 inline-flex items-center gap-2 text-xs font-semibold tracking-widest text-[#a78bfa] uppercase">

@@ -40,7 +40,7 @@ export function CliWorkflow() {
   return (
     <section
       id="cli"
-      className="scroll-reveal border-y border-[#152132] bg-[#060b13]/80 py-16 lg:py-24"
+      className="scroll-reveal scroll-mt-20 border-y border-[#152132] bg-[#060b13]/80 py-16 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-8 lg:grid-cols-12">
