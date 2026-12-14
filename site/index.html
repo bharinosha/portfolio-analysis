@@ -40,6 +40,10 @@ background:rgba(11,20,34,.75);transition:.16s}
 .icons a:hover{border-color:var(--ac);transform:translateY(-1px)}
 .icons svg{width:16px;height:16px;fill:#8ba0bd}
 .icons a:hover svg{fill:var(--tx)}
+.icons a.cta{border-color:rgba(34,211,238,.42);background:linear-gradient(180deg,rgba(34,211,238,.14),rgba(11,20,34,.8))}
+.icons a.cta:hover{border-color:var(--ac);box-shadow:0 0 0 1px rgba(34,211,238,.28),0 8px 24px -10px rgba(34,211,238,.55)}
+.icons a.cta svg{fill:#bdeaff}
+.icons a.cta:hover svg{fill:#fff}
 @media(max-width:900px){nav a.navlink{display:none}}
 /* ticker tape */
 .tape{overflow:hidden;border-bottom:1px solid var(--ln);background:#060c15;position:relative;z-index:1}
@@ -150,6 +154,11 @@ ul.notes{margin:0;padding:0}
 ul.notes li{list-style:none;color:var(--mut);font-size:12.6px;line-height:1.62;margin:0 0 12px;padding-left:15px;position:relative}
 ul.notes li::before{content:"▸";position:absolute;left:0;color:var(--ac)}
 ul.notes b{color:var(--tx);font-weight:600}
+.follow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:34px 0 0;
+background:var(--pnl);border:1px solid var(--ln);border-radius:12px;padding:15px 18px}
+.follow .ft{color:var(--mut);font-size:13px;margin-right:6px}
+.fbtn{border:1px solid var(--ln);border-radius:8px;padding:6px 13px;font-size:12.5px;color:var(--tx);transition:.16s}
+.fbtn:hover{border-color:var(--ac);color:var(--ac);transform:translateY(-1px)}
 .pill{display:inline-block;border:1px solid var(--ln);border-radius:999px;padding:3px 10px;font-size:12px;
 color:var(--mut);margin:0 5px 7px 0}
 </style></head><body>
@@ -165,6 +174,12 @@ color:var(--mut);margin:0 5px 7px 0}
     <a class="navlink" href="#install">Install</a>
     <a class="navlink" href="methodology.html">Methodology</a>
     <div class="icons">
+      <a class="cta" href="https://t.me/xiaomajiang9919" title="Telegram" aria-label="Telegram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M11.94 2.4c-5.28 0-9.56 4.28-9.56 9.56s4.28 9.56 9.56 9.56 9.56-4.28 9.56-9.56S17.22 2.4 11.94 2.4Zm4.44 6.53-1.49 7.03c-.11.5-.4.62-.81.39l-2.25-1.66-1.09 1.05c-.12.12-.22.22-.45.22l.16-2.3 4.19-3.79c.18-.16-.04-.25-.28-.09l-5.18 3.26-2.23-.7c-.48-.15-.49-.48.1-.71l8.72-3.36c.4-.15.75.09.61.66Z"/></svg>
+      </a>
+      <a class="cta" href="mailto:hello@example.com" title="Email" aria-label="Email">
+        <svg viewBox="0 0 16 16"><path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 12.251c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V5.809L8.38 9.397a.75.75 0 0 1-.76 0L1.5 5.809v6.442Zm13-8.181v-.32a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25v.32L8 7.88Z"/></svg>
+      </a>
       <a href="https://github.com/bharinosha/portfolio-analysis" title="GitHub" aria-label="GitHub">
         <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
       </a>
@@ -353,6 +368,12 @@ frontier frontier AAPL MSFT NVDA JPM XOM KO --points 12</pre>
 <span class="pill">yfinance</span><span class="pill">no API key</span>
 <span class="pill">CLI + library</span><span class="pill">3 OS in CI</span></p>
 
+<div class="follow reveal">
+  <span class="ft">Questions, feedback or a bug?</span>
+  <a class="fbtn" href="https://t.me/xiaomajiang9919" target="_blank" rel="noopener">Telegram</a>
+  <a class="fbtn" href="mailto:hello@example.com">Email</a>
+  <a class="fbtn" href="https://github.com/bharinosha/portfolio-analysis/issues">Open an issue</a>
+</div>
 <footer>Research tooling, not investment advice. Historical returns are a weak estimator of future returns.
 Data: Yahoo Finance. <a href="methodology.html">Methodology</a> · <a href="https://github.com/bharinosha/portfolio-analysis">Source</a> · <a href="https://github.com/bharinosha/portfolio-analysis/blob/main/NOTICE">Attribution</a></footer>
 </div></main>
