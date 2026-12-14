@@ -10,3 +10,6 @@ venv/
 .ruff_cache/web/node_modules/
 web/dist/
 
+
+site/_*
+
