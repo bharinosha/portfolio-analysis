@@ -414,6 +414,169 @@ def correlation(tickers, json_out) -> None:
     _dump({"as_of": str(date.today()), "labels": label, "matrix": matrix}, json_out)
 
 
+
+# ------------------------------------------------------------------ tax lots
+
+
+@cli.group("lots")
+def lots_group() -> None:
+    """Tax lots: FIFO/LIFO selling and wash-sale checks."""
+
+
+@lots_group.command("sell")
+@click.argument("ticker")
+@click.argument("shares", type=float)
+@click.argument("price", type=float)
+@click.argument("sold_on")
+@click.option("--method", default="FIFO", type=click.Choice(["FIFO", "LIFO"], case_sensitive=False))
+@click.option("--lots-json", "lots_path", required=True, help="JSON file holding the lot book")
+def lots_sell(ticker, shares, price, sold_on, method, lots_path) -> None:
+    """Sell shares from a lot book and print the realised tax rows."""
+    from . import tax
+
+    p = Path(lots_path)
+    raw = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+    book = [tax.Lot(ticker=r["ticker"], shares=r["shares"], cost=r["cost"],
+                    acquired=date.fromisoformat(r["acquired"])) for r in raw]
+    realised, left = tax.sell(book, ticker.upper(), shares, price, date.fromisoformat(sold_on), method)
+    table = Table(title=f"Sold {shares:g} {ticker.upper()} at {price:g} ({method.upper()})")
+    for col in ("Acquired", "Shares", "Cost", "Proceeds", "Gain", "Term", "Wash"):
+        table.add_column(col, justify="right" if col != "Term" else "left")
+    for r in realised:
+        table.add_row(str(r.acquired), f"{r.shares:.4f}", f"{r.cost:.2f}",
+                      f"{r.proceeds:.2f}", f"{r.gain:+.2f}",
+                      "long" if r.long_term else "short", "yes" if r.wash_sale else "no")
+    console.print(table)
+    console.print(f"  {tax.summary(realised)}")
+    p.write_text(json.dumps([l.as_dict() for l in left], indent=2), encoding="utf-8")
+    console.print(f"  lot book updated: {len(left)} lots left → {p}")
+
+
+@lots_group.command("add")
+@click.argument("ticker")
+@click.argument("shares", type=float)
+@click.argument("cost", type=float)
+@click.argument("acquired")
+@click.option("--lots-json", "lots_path", required=True)
+def lots_add(ticker, shares, cost, acquired, lots_path) -> None:
+    """Add one purchase to the lot book."""
+    from . import tax
+
+    p = Path(lots_path)
+    raw = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+    raw.append(tax.Lot(ticker=ticker.upper(), shares=shares, cost=cost,
+                       acquired=date.fromisoformat(acquired)).as_dict())
+    p.write_text(json.dumps(raw, indent=2), encoding="utf-8")
+    console.print(f"  added {shares:g} {ticker.upper()} @ {cost:g} on {acquired} → {p}")
+
+
+# ------------------------------------------------------------------ xirr
+
+
+@cli.command("xirr")
+@click.argument("flows_csv", type=click.Path(exists=True))
+@click.option("--json", "json_out", default=None)
+def xirr_cmd(flows_csv, json_out) -> None:
+    """Money-weighted return from dated cash flows (date,amount per line)."""
+    from . import xirr as xi
+
+    flows = []
+    for line in Path(flows_csv).read_text(encoding="utf-8").splitlines():
+        parts = [x.strip() for x in line.replace(",", " ").split() if x.strip()]
+        if len(parts) >= 2 and parts[0][:1].isdigit():
+            flows.append((date.fromisoformat(parts[0]), float(parts[1])))
+    if len(flows) < 2:
+        raise click.ClickException("need at least two dated flows in the CSV")
+    rate = xi.xirr(flows)
+    console.print(f"  XIRR [bold]{rate:.2%}[/] over {len(flows)} cash flows")
+    _dump({"xirr": round(rate, 6), "flows": len(flows)}, json_out)
+
+
+# ------------------------------------------------------------------ factors
+
+
+@cli.command("ff5")
+@click.argument("tickers", nargs=-1)
+@click.option("--weights", default=None, help="AAPL:0.4,MSFT:0.6 (default: equal weight)")
+@click.option("--json", "json_out", default=None)
+def ff5_cmd(tickers, weights, json_out) -> None:
+    """Fama-French five-factor exposures for the portfolio."""
+    from . import factors as ff
+
+    names = _names(tickers)
+    w = {}
+    if weights:
+        for part in weights.split(","):
+            t, _, v = part.partition(":")
+            if t and v:
+                w[t.strip().upper()] = float(v)
+    if not w:
+        w = {t: 1.0 / len(names) for t in names}
+    console.print(f"fetching {len(names)} tickers ...")
+    prices = fetch_prices(names, years=5)
+    rets = ff.monthly_returns(prices, w)
+    fac = ff.download_factors(Path.home() / ".cache" / "ff5_monthly.csv")
+    out = ff.exposures(rets, fac)
+    table = Table(title="Fama-French five-factor exposures")
+    table.add_column("Factor")
+    table.add_column("Beta", justify="right")
+    for k in ("alpha", "mkt-rf", "smb", "hml", "rmw", "cma", "r2", "months"):
+        table.add_row(k, f"{out[k]:.4f}")
+    console.print(table)
+    _dump(out, json_out)
+
+
+# ------------------------------------------------------------------ stress
+
+
+@cli.command("stress")
+@click.argument("tickers", nargs=-1)
+@click.option("--weights", default=None)
+@click.option("--json", "json_out", default=None)
+def stress_cmd(tickers, weights, json_out) -> None:
+    """Historical stress scenarios applied to the portfolio."""
+    from . import stress as st
+
+    names = _names(tickers)
+    w = {}
+    if weights:
+        for part in weights.split(","):
+            t, _, v = part.partition(":")
+            if t and v:
+                w[t.strip().upper()] = float(v)
+    if not w:
+        w = {t: 1.0 / len(names) for t in names}
+    rows = st.run(w)
+    table = Table(title="Stress scenarios")
+    table.add_column("Scenario")
+    table.add_column("Impact", justify="right")
+    for r in rows:
+        table.add_row(r["scenario"], f"{r['impact']:.2%}")
+    console.print(table)
+    _dump({"scenarios": rows}, json_out)
+
+
+# ------------------------------------------------------------------ import
+
+
+@cli.command("import")
+@click.argument("csv_file", type=click.Path(exists=True))
+@click.option("--db", "db_path", default="portfolio.db")
+def import_cmd(csv_file, db_path) -> None:
+    """Import a broker CSV into the local SQLite store."""
+    from . import broker
+    from .store import Store
+
+    rows = broker.read_csv(csv_file)
+    store = Store(db_path)
+    for r in rows:
+        store.add_holding(r["ticker"], r["shares"], r["cost"])
+        if r.get("acquired"):
+            store.add_lot(r["ticker"], r["shares"], r["cost"], r["acquired"])
+    console.print(f"  imported {len(rows)} holdings → {db_path}")
+    store.close()
+
+
 def main() -> None:
     try:
         cli()

@@ -1,6 +1,6 @@
 """Portfolio analysis for US stocks: performance, the efficient frontier and rebalancing."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .efficient_frontier import EfficientFrontier
 from .performance import daily_returns, drift, equity_curve, metrics, rebalance_orders
