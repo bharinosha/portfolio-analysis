@@ -4,7 +4,7 @@
   </a>
 </p>
 
-<a href="https://bharinosha.github.io/portfolio-analysis/">⬆️ 点击进入分析测试系统</a>
+<a href="https://bharinosha.github.io/portfolio-analysis/">⬆️ Open the analysis test system</a>
 
 
 
