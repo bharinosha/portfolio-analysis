@@ -189,3 +189,5 @@ the point.
 
 MIT. This is a derivative work — see [NOTICE](NOTICE) for the original project
 and the full modification list.
+
+<!-- Last updated: 2026-12-18 -->
